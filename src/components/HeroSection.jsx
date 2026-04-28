@@ -7,7 +7,7 @@ export default function HeroSection({ filters, onFilterChange, onSearch }) {
       <div className="hero-bg" />
       <div className="hero-content">
         <div className="hero-copy">
-          <p className="eyebrow">Ambernath's custom tour planner</p>
+          <p className="eyebrow">Mumbai's favourite travel tour planner</p>
           <h1>Explore the World, Your Way</h1>
           <p>
             Shortlist handpicked trips, compare budgets, and plan a custom itinerary with a local

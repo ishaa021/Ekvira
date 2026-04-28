@@ -39,7 +39,7 @@ export default function Header() {
     Ekvira
   </span>
   <small className="text-sm text-gray-500 font-medium">
-    Ambernath's favourite Travel Agency
+    Mumbai's favourite travel agency
   </small>
 </span>
       </a>

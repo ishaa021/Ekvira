@@ -1,5 +1,6 @@
 import { CheckCircle2, CreditCard, Mail, MessageCircle, Phone, Receipt, Send, Smartphone, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { email, whatsappNumber } from "../data/travelData";
 
 function getTomorrowPlusThree() {
@@ -59,6 +60,17 @@ export default function BookingEnquiryModal({ item, isOpen, onClose, defaultTrav
     setProcessing(false);
     setPaymentStatus("");
     setFormError("");
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = overflow;
+    };
   }, [isOpen]);
 
   const travellerCount = Number.parseInt(form.travellers, 10) || 1;
@@ -203,7 +215,7 @@ export default function BookingEnquiryModal({ item, isOpen, onClose, defaultTrav
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <div className="booking-modal" role="dialog" aria-modal="true" aria-label={`Booking enquiry for ${item.name}`}>
       <div className="booking-modal-shell">
         <div className="booking-modal-header">
@@ -493,6 +505,7 @@ export default function BookingEnquiryModal({ item, isOpen, onClose, defaultTrav
           </div>
         )}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }
